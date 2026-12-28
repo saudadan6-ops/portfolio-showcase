@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Saud Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf2f8;
+            margin: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid #2874a6;
+        }
+
+        h1 {
+            text-align: center;
+            color: #154360;
+        }
+
+        h2 {
+            color: #117864;
+        }
+
+        fieldset {
+            border: 1px solid #3498db;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 15px;
+        }
+
+        legend {
+            color: #154360;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            margin-top: 6px;
+            margin-bottom: 12px;
+            padding: 8px;
+            border: 1px solid #aab7b8;
+            border-radius: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 95%;
+        }
+
+        .buttons input {
+            background-color: #154360;
+            color: white;
+            cursor: pointer;
+            padding: 10px 14px;
+            border: none;
+            margin: 5px;
+        }
+
+        .buttons input:hover {
+            background-color: #117864;
+        }
+
+        .student-name {
+            text-align: center;
+            color: #7d3c98;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Registration Form</h1>
+
+    <p class="student-name">
+        Student Name: Muhammad Saud Adan
+    </p>
+
+    <form id="studentForm"
+          action="#"
+          method="post"
+          target="_self"
+          autocomplete="on">
+
+        <fieldset>
+
+            <legend>Personal Information</legend>
+
+            <label for="name">Full Name:</label><br>
+            <input type="text" id="name"
+                   name="fullname"
+                   placeholder="Enter full name"
+                   maxlength="40"
+                   required autofocus>
+
+            <br>
+
+            <label for="email">Email Address:</label><br>
+            <input type="email" id="email"
+                   name="email"
+                   placeholder="Enter email"
+                   required>
+
+            <br>
+
+            <label for="password">Password (Dummy Only):</label><br>
+            <input type="password" id="password"
+                   name="password"
+                   minlength="6"
+                   required>
+
+            <br>
+
+            <label for="phone">Phone Number:</label><br>
+            <input type="tel" id="phone"
+                   name="phone"
+                   pattern="[0-9]{11}"
+                   placeholder="03001234567">
+
+            <br>
+
+            <label for="age">Age:</label><br>
+            <input type="number" id="age"
+                   name="age"
+                   min="16" max="60"
+                   value="18">
+
+            <br>
+
+            <label for="birth">Date of Birth:</label><br>
+            <input type="date" id="birth"
+                   name="dob">
+
+            <br>
+
+            <p><b>Gender:</b></p>
+
+            <input type="radio" id="male"
+                   name="gender" value="male">
+            <label for="male">Male</label>
+
+            <input type="radio" id="female"
+                   name="gender" value="female">
+            <label for="female">Female</label>
+
+        </fieldset>
+
+        <fieldset>
+
+            <legend>Academic Information</legend>
+
+            <label for="institute">Institute:</label><br>
+            <input type="text" id="institute"
+                   name="institute"
+                   value="Air University, Bahu Campus"
+                   readonly>
+
+            <br>
+
+            <label for="studentid">Student ID:</label><br>
+            <input type="text" id="studentid"
+                   name="studentid"
+                   value="Assigned Later"
+                   disabled>
+
+            <br>
+
+            <label for="program">Select Program:</label><br>
+
+            <select id="program" name="program">
+                <option value="cs">Computer Science</option>
+                <option value="cys">Cyber Security</option>
+                <option value="ai">Artificial Intelligence</option>
+            </select>
+
+            <br>
+
+            <label for="city">Select City:</label><br>
+
+            <input list="citylist" id="city" name="city">
+
+            <datalist id="citylist">
+                <option value="Shorkot">
+                <option value="Multan">
+                <option value="Lahore">
+                <option value="Faisalabad">
+            </datalist>
+
+            <p><b>Areas of Interest:</b></p>
+
+            <input type="checkbox" id="web"
+                   name="interest" value="web">
+            <label for="web">Web Development</label><br>
+
+            <input type="checkbox" id="database"
+                   name="interest" value="database">
+            <label for="database">Database</label><br>
+
+            <input type="checkbox" id="network"
+                   name="interest" value="network">
+            <label for="network">Networking</label>
+
+            <br><br>
+
+            <label for="color">Favourite Colour:</label><br>
+            <input type="color" id="color"
+                   name="colour" value="#2874a6">
+
+            <br><br>
+
+            <label for="skill">HTML Skill Level (1-10):</label><br>
+            <input type="range" id="skill"
+                   name="skill" min="1" max="10">
+
+            <br>
+
+            <label for="photo">Upload Photo:</label><br>
+            <input type="file" id="photo"
+                   name="photo" accept="image/*">
+
+            <br>
+
+            <label for="comments">Your Comments:</label><br>
+            <textarea id="comments"
+                      name="comments"
+                      rows="4"
+                      placeholder="Write your comments here"></textarea>
+
+        </fieldset>
+
+        <div class="buttons">
+
+            <input type="submit"
+                   value="Register"
+                   formenctype="multipart/form-data">
+
+            <input type="submit"
+                   value="Preview in New Tab"
+                   formaction="#"
+                   formmethod="get"
+                   formtarget="_blank">
+
+            <input type="submit"
+                   value="Save Draft"
+                   formnovalidate>
+
+            <input type="reset"
+                   value="Clear Form">
+
+        </div>
+
+    </form>
+
+    <p>
+        <label for="referral">Referred By:</label><br>
+        <input type="text"
+               id="referral"
+               name="referral"
+               form="studentForm">
+    </p>
+
+</div>
+
+</body>
+</html>
